@@ -117,6 +117,12 @@ const jsonLd = [
           <button type="button" id="hw-pdf" class="btn-primary">Завантажити PDF</button>
         </div>
         <p class="note" id="hw-note"></p>
+        <a class="lg-cta" href="https://litograph.pro/?utm_source=litopys&utm_medium=tool&utm_campaign=hw-online" rel="noopener">
+          <span class="lg-eyebrow">LitoGraph</span>
+          <b>Хочете, щоб так писав ваш власний почерк?</b>
+          <span>Створіть шрифт зі свого письма в браузері: у кожної літери кілька варіантів, тож текст не схожий на надрукований.</span>
+          <span class="lg-more">Створити свій шрифт →</span>
+        </a>
       </div>
 
       <div class="preview">
@@ -229,6 +235,12 @@ const jsonLd = [
   .btn-ghost { background: var(--glass); color: var(--yellow); border: 1px solid var(--line); }
   .btn-primary:hover, .btn-ghost:hover { opacity: .85; transform: translateY(-1px); }
   .btn-primary:disabled, .btn-ghost:disabled { opacity: .5; cursor: progress; transform: none; }
+  .lg-cta { display: flex; flex-direction: column; gap: .3rem; margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 16px; border: 1px solid rgba(244,199,22,.35); background: linear-gradient(140deg, rgba(244,199,22,.14), rgba(91,120,255,.08)); color: #fff; transition: transform .2s, border-color .2s; }
+  .lg-cta:hover { transform: translateY(-1px); border-color: rgba(244,199,22,.6); }
+  .lg-eyebrow { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); }
+  .lg-cta b { font-size: 1.02rem; line-height: 1.3; }
+  .lg-cta span:not(.lg-eyebrow):not(.lg-more) { font-size: .85rem; color: rgba(255,255,255,.78); line-height: 1.5; }
+  .lg-more { font-weight: 700; font-size: .88rem; color: var(--yellow); }
   .note { font-size: .78rem; color: var(--muted); line-height: 1.5; min-height: 1em; }
 
   .preview { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
