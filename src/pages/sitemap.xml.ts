@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { ARTICLES } from '../lib/articles';
 
 // Карта сайту для Google/Bing: лише публічні сторінки (кабінет, кошик і
-// сторінки входу сюди не входять — вони мають noindex у Layout).
+// сторінки входу, реєстрації й юридичні тексти сюди не входять — вони мають noindex у Layout).
 const SITE = 'https://litopys.pro';
 const PAGES: { path: string; priority: number; changefreq: string }[] = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
@@ -21,9 +21,6 @@ const PAGES: { path: string; priority: number; changefreq: string }[] = [
   { path: '/partnery', priority: 0.4, changefreq: 'monthly' },
   { path: '/staty-partnerom', priority: 0.4, changefreq: 'monthly' },
   ...ARTICLES.map((a) => ({ path: `/statti/${a.slug}`, priority: 0.7, changefreq: 'monthly' })),
-  { path: '/register', priority: 0.5, changefreq: 'yearly' },
-  { path: '/umovy-vykorystannia', priority: 0.3, changefreq: 'yearly' },
-  { path: '/pravyla-oflain-litsenzii', priority: 0.3, changefreq: 'yearly' },
 ];
 
 export const GET: APIRoute = () => {

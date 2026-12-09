@@ -24,7 +24,7 @@ const BRAND = brand === 'litoscan'
 const SITE = 'https://litopys.pro';
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const canonical = SITE + (pathname === '/' ? '/' : pathname);
-const NOINDEX = ['/dashboard', '/koshyk', '/oformlennia', '/login', '/verify', '/forgot-password', '/reset-password', '/confirm-password-change'];
+const NOINDEX = ['/dashboard', '/koshyk', '/oformlennia', '/login', '/verify', '/forgot-password', '/reset-password', '/confirm-password-change', '/register', '/umovy-vykorystannia', '/pravyla-oflain-litsenzii'];
 const noindex = NOINDEX.some((p) => pathname === p || pathname.startsWith(p + '/'));
 const ogImageUrl = SITE + ogImage;
 
