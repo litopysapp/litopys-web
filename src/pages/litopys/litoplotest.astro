@@ -1,8 +1,8 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../../layouts/Layout.astro';
 
-// Exe лежить на сервері ліцензій у public/downloads/ (express.static), не в git сайту.
-const DOWNLOAD = 'https://api.litopys.win/downloads/LitoPlotest.exe';
+// Exe збирається з кожним релізом Літопису (LitopysPro, .github/workflows/release.yml) і лежить у litopys_release.
+const DOWNLOAD = 'https://github.com/litopysapp/litopys_release/releases/latest/download/LitoPlotest.exe';
 const MAIL = 'mailto:info@litopys.pro?subject=' + encodeURIComponent('Звіт LitoPlotest');
 
 const steps = [
@@ -47,13 +47,13 @@ const groups = [
   },
 ];
 ---
-<Layout title="LitoPlotest — перевірка плотера для Літопису" description="Безкоштовна утиліта LitoPlotest: знаходить плотер, зокрема саморобний, опитує плату, перевіряє двигуни і складає звіт, за яким можна написати драйвер для Літопису." breadcrumbs={[{ name: 'LitoPlotest', path: '/litoplotest' }]} jsonLd={[{
+<Layout title="LitoPlotest — перевірка плотера для Літопису" description="Безкоштовна утиліта LitoPlotest: знаходить плотер, зокрема саморобний, опитує плату, перевіряє двигуни і складає звіт, за яким можна написати драйвер для Літопису." breadcrumbs={[{ name: 'Програма Літопис', path: '/litopys' }, { name: 'LitoPlotest', path: '/litopys/litoplotest' }]} jsonLd={[{
   '@type': 'SoftwareApplication',
   name: 'LitoPlotest',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Windows',
   inLanguage: 'uk',
-  url: 'https://litopys.pro/litoplotest',
+  url: 'https://litopys.pro/litopys/litoplotest',
   description: 'Безкоштовна утиліта для перевірки плотера: пошук, опитування плати, перевірка двигунів і звіт.',
   publisher: { '@id': 'https://litopys.pro/#org' },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'UAH' },

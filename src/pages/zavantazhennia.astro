@@ -13,6 +13,7 @@ const products = [
     links: [
       { label: 'Завантажити інсталятор', href: 'https://api.litopys.win/download/setup', primary: true },
       { label: 'Portable-версія', href: 'https://api.litopys.win/download/portable' },
+      { label: 'LitoPlotest — перевірка іншого плотера', href: '/litopys/litoplotest' },
     ],
   },
   {
@@ -32,16 +33,6 @@ const products = [
     page: '/litograph',
     links: [
       { label: 'Завантажити інсталятор', href: 'https://api.litopys.win/download/litograph', primary: true },
-    ],
-  },
-  {
-    name: 'LitoPlotest',
-    logo: '/lito-badge.png',
-    badge: 'Безкоштовно',
-    desc: 'Перевірка плотера, з яким Літопис ще не працює, зокрема саморобного: знаходить його, опитує плату, перевіряє двигуни і складає звіт для драйвера.',
-    page: '/litoplotest',
-    links: [
-      { label: 'Завантажити (portable)', href: 'https://api.litopys.win/downloads/LitoPlotest.exe', primary: true },
     ],
   },
 ];
@@ -131,7 +122,7 @@ const products = [
 
   /* ── Downloads ── */
   .section-downloads { padding: 3rem 0 8rem; }
-  .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; align-items: stretch; }
+  .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: stretch; }
   .dl-card {
     display: flex;
     flex-direction: column;
