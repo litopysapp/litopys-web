@@ -1,0 +1,289 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Exe лежить на сервері ліцензій у public/downloads/ (express.static), не в git сайту.
+const DOWNLOAD = 'https://api.litopys.win/downloads/LitoPlotest.exe';
+const MAIL = 'mailto:info@litopys.pro?subject=' + encodeURIComponent('Звіт LitoPlotest');
+
+const steps = [
+  { h: 'Підключи плотер', p: 'Під’єднай плотер до ПК і ввімкни живлення.' },
+  { h: 'Запусти LitoPlotest', p: 'Один файл, встановлювати нічого не треба. Можна запускати з флешки.' },
+  { h: 'Натисни «Пошук плотера»', p: 'Програма знайде плотер і опитає плату. Двигуни поворушаться лише після твого «Так».' },
+  { h: 'Надішли звіт', p: '«Зберегти звіт у TXT» — і надішли файл нам на info@litopys.pro.' },
+];
+
+const groups = [
+  {
+    icon: '/icon-scan-line.svg',
+    title: 'Пошук плотера',
+    items: [
+      { h: 'COM-порти', p: 'USB-перехідники CH340, CP210x, FTDI, Prolific, плати Arduino, STM32, ESP32 і справжній RS-232.' },
+      { h: 'USB, LPT і Bluetooth', p: 'Плотери без COM-порту — Silhouette, Graphtec, Roland — та плата, для якої не встановлено драйвер.' },
+    ],
+  },
+  {
+    icon: '/icon-layout-template.svg',
+    title: 'Опитування плати',
+    items: [
+      { h: 'Прошивка', p: 'Розпізнає GRBL, FluidNC, Marlin, AxiDraw (EiBotBoard) і HPGL на кількох швидкостях порту.' },
+      { h: 'Комплектуючі', p: 'Кроки на мм, швидкості, прискорення, робоча зона, кінцевики і датчики — усе, що повідомляє плата.' },
+    ],
+  },
+  {
+    icon: '/icon-pencil-sparkles.svg',
+    title: 'Перевірка двигунів',
+    items: [
+      { h: 'Лише з дозволу', p: 'Перед рухом програма питає дозволу. Відповіси «Ні» — на плату не піде жодної команди руху.' },
+      { h: 'Маленький рух і назад', p: 'Кожен двигун зміщується на кілька міліметрів і повертається. Після кожного програма питає, чи він рухався.' },
+    ],
+  },
+  {
+    icon: '/icon-globe-off.svg',
+    title: 'Звіт і приватність',
+    items: [
+      { h: 'Звіт у TXT', p: 'Сирі відповіді плати й результати перевірки. Можна дописати свої нотатки — наприклад, розміри робочого поля.' },
+      { h: 'Нічого зайвого', p: 'Не збирає даних про ПК, не шукає в мережі, звичайні принтери пропускає. Звіт нікуди не надсилається сам.' },
+    ],
+  },
+];
+---
+<Layout title="LitoPlotest — перевірка плотера для Літопису" description="Безкоштовна утиліта LitoPlotest: знаходить плотер, зокрема саморобний, опитує плату, перевіряє двигуни і складає звіт, за яким можна написати драйвер для Літопису." breadcrumbs={[{ name: 'LitoPlotest', path: '/litoplotest' }]} jsonLd={[{
+  '@type': 'SoftwareApplication',
+  name: 'LitoPlotest',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows',
+  inLanguage: 'uk',
+  url: 'https://litopys.pro/litoplotest',
+  description: 'Безкоштовна утиліта для перевірки плотера: пошук, опитування плати, перевірка двигунів і звіт.',
+  publisher: { '@id': 'https://litopys.pro/#org' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'UAH' },
+}]}>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero-page">
+    <div class="hero-bg"></div>
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow fade-up">LitoPlotest · безкоштовно</p>
+        <h1 class="fade-up" style="--d:.05s">Інший плотер?<br/>Перевір, чи він підійде.</h1>
+        <p class="hero-sub fade-up" style="--d:.1s">Літопис працює з плотерами Silhouette Portrait. Для інших, зокрема зібраних самостійно, є LitoPlotest: утиліта знаходить плотер, опитує плату, перевіряє двигуни і складає звіт. Звіт допоможе нам написати драйвер для твого плотера.</p>
+        <div class="hero-cta fade-up" style="--d:.15s">
+          <a href={DOWNLOAD} class="btn-primary">Завантажити LitoPlotest →</a>
+          <a href={MAIL} class="btn-ghost">Надіслати звіт</a>
+        </div>
+        <p class="hero-note fade-up" style="--d:.2s">Windows 10/11, один файл без встановлення. Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» → «Виконати однаково».</p>
+      </div>
+      <img class="hero-shot fade-up" style="--d:.1s" src="/litoplotest-window.png" alt="Вікно LitoPlotest: знайдено плату GRBL, двигуни X і Y перевірено" width="1138" height="947" />
+    </div>
+  </section>
+
+  <!-- ══ STEPS ══ -->
+  <section class="section-steps">
+    <div class="container">
+      <h2 class="section-title fade-up">Як користуватися</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step fade-up" style={`--d:${(i * 0.06).toFixed(2)}s`}>
+            <span class="step-num">{i + 1}</span>
+            <h3>{s.h}</h3>
+            <p class="body-text">{s.p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ FUNCTION GROUPS ══ -->
+  <section class="section-groups">
+    <div class="container">
+      {groups.map((g, gi) => (
+        <div class="fgroup fade-up" style={`--d:${Math.min(gi * 0.05, 0.3).toFixed(2)}s`}>
+          <div class="fgroup-head">
+            <div class="fgroup-icon-wrap"><img src={g.icon} alt="" class="fgroup-svg" /></div>
+            <h2>{g.title}</h2>
+          </div>
+          <div class="fgroup-list">
+            {g.items.map((it) => (
+              <div class="fitem">
+                <h3>{it.h}</h3>
+                <p class="body-text">{it.p}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section class="section-cta">
+    <div class="container">
+      <div class="cta-card fade-up">
+        <p class="eyebrow cta-eyebrow">Зібрав плотер сам?</p>
+        <h2>Перевір його<br/>за дві хвилини</h2>
+        <p class="cta-sub">Завантаж LitoPlotest, збережи звіт і надішли нам на info@litopys.pro.</p>
+        <a href={DOWNLOAD} class="btn-white">Завантажити →</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style is:global>
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .65s ease, transform .65s ease;
+    transition-delay: var(--d, 0s);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+
+<style>
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+  .eyebrow {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+  }
+  .body-text { color: var(--text2); line-height: 1.75; font-size: .9375rem; }
+
+  /* ── Hero ── */
+  .hero-page { position: relative; padding: 6rem 0 3rem; }
+  .hero-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(40% 40% at 25% 20%, rgba(91,120,255,.16), transparent 70%), radial-gradient(32% 32% at 80% 55%, rgba(244,199,22,.08), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+  .hero-page h1 {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.12;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .hero-sub { font-size: 1.0625rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-note { margin-top: 1.25rem; font-size: .8125rem; color: var(--muted); line-height: 1.6; }
+  .hero-shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 64px rgba(0,0,0,.35); }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--yellow);
+    color: #0b0c1d;
+    padding: .8rem 1.9rem;
+    border-radius: 50px;
+    font-size: .9375rem;
+    font-weight: 600;
+    transition: opacity .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,.2);
+  }
+  .btn-primary:hover { opacity: .85; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .btn-ghost {
+    display: inline-block;
+    color: var(--text2);
+    padding: .8rem 1.9rem;
+    border-radius: 50px;
+    font-size: .9375rem;
+    font-weight: 500;
+    border: 1.5px solid var(--line);
+    transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--line2); color: var(--text); }
+
+  /* ── Steps ── */
+  .section-steps { padding: 3rem 0 1.5rem; }
+  .section-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; color: var(--text); margin-bottom: 1.5rem; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .step { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 1.75rem 1.5rem; backdrop-filter: blur(8px); }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--yellow); color: #0b0c1d; font-weight: 800; font-size: .9375rem;
+    margin-bottom: 1rem;
+  }
+  .step h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .4rem; }
+
+  /* ── Groups ── */
+  .section-groups { padding: 3rem 0 7rem; }
+  .fgroup {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 2.25rem 2.5rem 2.5rem;
+    backdrop-filter: blur(8px);
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .fgroup:hover { box-shadow: 0 12px 32px rgba(0,0,0,.06); border-color: var(--line2); }
+  .fgroup + .fgroup { margin-top: 1.5rem; }
+  .fgroup-head { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.5rem; }
+  .fgroup-icon-wrap {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(244,199,22,.12);
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .fgroup-svg { width: 22px; height: 22px; display: block; }
+  .fgroup-head h2 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+  .fgroup-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+  .fitem h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .4rem; letter-spacing: -.005em; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .fgroup { padding: 1.75rem 1.5rem 2rem; }
+    .fgroup-list, .steps { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+
+  /* ── CTA ── */
+  .section-cta { padding: 0 0 8rem; }
+  .cta-card {
+    background: linear-gradient(140deg, rgba(244,199,22,.14), rgba(91,120,255,.08) 60%, rgba(255,255,255,.03));
+    border-radius: 28px; padding: 5rem 3rem; text-align: center; color: #fff;
+    box-shadow: 0 24px 64px rgba(0,0,0,.25);
+    position: relative; overflow: hidden;
+  }
+  .cta-eyebrow { color: rgba(255,255,255,.5) !important; }
+  .cta-card h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 1rem;
+  }
+  .cta-sub { font-size: 1.0625rem; color: rgba(255,255,255,.7); margin-bottom: 2.5rem; line-height: 1.6; }
+  .btn-white {
+    display: inline-block;
+    background: var(--yellow);
+    color: #0b0c1d;
+    padding: .85rem 2.2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,.18);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,.25); }
+  @media (max-width: 640px) {
+    .cta-card { padding: 3rem 1.5rem; }
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>

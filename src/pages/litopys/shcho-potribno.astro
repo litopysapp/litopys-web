@@ -25,9 +25,11 @@ import Layout from '../../layouts/Layout.astro';
         <div class="req-card fade-up" style="--d:.08s">
           <div class="req-icon-wrap"><img src="/icon-pencil-sparkles.svg" alt="" class="req-svg" /></div>
           <h3>Плотер Silhouette Portrait 4</h3>
-          <p class="body-text">Він і виконує ручну роботу — власноруч пише на папері те, що ти оформив у Літописі, твоїм почерком.</p>
+          <p class="body-text">Він і виконує ручну роботу — власноруч пише на папері те, що ти оформив у Літописі, твоїм почерком. Літопис працює з плотерами Silhouette Portrait.</p>
         </div>
       </div>
+
+      <div class="other-plotter fade-up"><div><h3>Інший плотер або зібраний самостійно?</h3><p class="body-text">Завантаж безкоштовну утиліту LitoPlotest: вона знайде плотер, перевірить плату й двигуни і складе звіт. Надішли звіт нам — він допоможе написати драйвер для твого плотера.</p></div><a href="/litoplotest" class="btn-ghost">Про LitoPlotest →</a></div>
 
       <div class="reqs-cta fade-up">
         <a href="/litopys/demo" class="btn-primary">Спробувати демо →</a>
@@ -115,6 +117,9 @@ import Layout from '../../layouts/Layout.astro';
   .req-svg { width: 26px; height: 26px; display: block; }
   .req-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: .75rem; letter-spacing: -.01em; }
 
+  .other-plotter { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap; margin-top: 1.5rem; padding: 2rem 2.5rem; border: 1px dashed var(--line2); border-radius: 18px; }
+  .other-plotter > div { flex: 1 1 420px; }
+  .other-plotter h3 { font-size: 1.125rem; font-weight: 700; color: var(--text); margin-bottom: .5rem; }
   .reqs-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; }
   .btn-primary {
     display: inline-block;

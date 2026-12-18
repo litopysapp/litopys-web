@@ -15,6 +15,7 @@ const PAGES: { path: string; priority: number; changefreq: string }[] = [
   { path: '/tsiny', priority: 0.9, changefreq: 'weekly' },
   { path: '/litoscan', priority: 0.8, changefreq: 'monthly' },
   { path: '/litograph', priority: 0.8, changefreq: 'monthly' },
+  { path: '/litoplotest', priority: 0.6, changefreq: 'monthly' },
   { path: '/zavantazhennia', priority: 0.8, changefreq: 'weekly' },
   { path: '/rukopysnyi-tekst-onlain', priority: 0.9, changefreq: 'monthly' },
   { path: '/statti', priority: 0.6, changefreq: 'weekly' },
