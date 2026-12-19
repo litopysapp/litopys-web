@@ -12,7 +12,7 @@ const PAGES: { path: string; priority: number; changefreq: string }[] = [
   { path: '/litopys/shcho-potribno', priority: 0.7, changefreq: 'monthly' },
   { path: '/litopys/shrifty', priority: 0.8, changefreq: 'monthly' },
   { path: '/litopys/demo', priority: 0.7, changefreq: 'monthly' },
-  { path: '/litopys/litoplotest', priority: 0.6, changefreq: 'monthly' },
+  { path: '/plotery', priority: 0.7, changefreq: 'monthly' },
   { path: '/tsiny', priority: 0.9, changefreq: 'weekly' },
   { path: '/litoscan', priority: 0.8, changefreq: 'monthly' },
   { path: '/litograph', priority: 0.8, changefreq: 'monthly' },

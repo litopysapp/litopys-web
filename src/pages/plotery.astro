@@ -1,15 +1,16 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import Layout from '../layouts/Layout.astro';
 
-// Exe збирається з кожним релізом Літопису (LitopysPro, .github/workflows/release.yml) і лежить у litopys_release.
+// Exe лежить на сайті: public/downloads/LitoPlotest.exe. Нова збірка — замінити файл і запушити.
 const DOWNLOAD = '/downloads/LitoPlotest.exe';
 const MAIL = 'mailto:info@litopys.pro?subject=' + encodeURIComponent('Звіт LitoPlotest');
+const WHATSAPP = 'https://wa.me/380930582908';
 
 const steps = [
-  { h: 'Підключи плотер', p: 'Під’єднай плотер до ПК і ввімкни живлення.' },
-  { h: 'Запусти LitoPlotest', p: 'Один файл, встановлювати нічого не треба. Можна запускати з флешки.' },
-  { h: 'Натисни «Пошук плотера»', p: 'Програма знайде плотер і опитає плату. Двигуни поворушаться лише після твого «Так».' },
-  { h: 'Надішли звіт', p: '«Зберегти звіт у TXT» — і надішли файл нам на info@litopys.pro.' },
+  { h: 'Підключіть плотер', p: 'Під’єднайте плотер до ПК і ввімкніть живлення.' },
+  { h: 'Запустіть LitoPlotest', p: 'Один файл, встановлювати нічого не треба. Можна запускати з флешки.' },
+  { h: 'Натисніть «Пошук плотера»', p: 'Програма знайде плотер і опитає плату. Двигуни поворушаться лише після вашого «Так».' },
+  { h: 'Надішліть звіт', p: '«Зберегти звіт у TXT» — і надішліть файл нам на пошту або у WhatsApp.' },
 ];
 
 const groups = [
@@ -33,7 +34,7 @@ const groups = [
     icon: '/icon-pencil-sparkles.svg',
     title: 'Перевірка двигунів',
     items: [
-      { h: 'Лише з дозволу', p: 'Перед рухом програма питає дозволу. Відповіси «Ні» — на плату не піде жодної команди руху. Кнопка «Стоп» зупиняє рух миттєво.' },
+      { h: 'Лише з дозволу', p: 'Перед рухом програма питає дозволу. Відповісте «Ні» — на плату не піде жодної команди руху. Кнопка «Стоп» зупиняє рух миттєво.' },
       { h: 'Маленький рух і назад', p: 'Кожен двигун зміщується на кілька міліметрів і повертається. Після кожного програма питає, чи він рухався.' },
       { h: 'Калібрування', p: 'За бажанням: зсув на 30 мм із виміром лінійкою, напрямки осей, що робить з пером вісь Z, і розмір робочого поля.' },
     ],
@@ -48,13 +49,13 @@ const groups = [
   },
 ];
 ---
-<Layout title="LitoPlotest — перевірка плотера для Літопису" description="Безкоштовна утиліта LitoPlotest: знаходить плотер, зокрема саморобний, опитує плату, перевіряє двигуни і складає звіт, за яким можна написати драйвер для Літопису." breadcrumbs={[{ name: 'Програма Літопис', path: '/litopys' }, { name: 'LitoPlotest', path: '/litopys/litoplotest' }]} jsonLd={[{
+<Layout title="Плотери для Літопису: Silhouette Portrait 4 та інші" description="Літопис працює з плотером Silhouette Portrait 4. Інший плотер, зокрема зібраний самостійно, перевірить безкоштовна утиліта LitoPlotest: вона збере інформацію для створення драйвера." breadcrumbs={[{ name: 'Плотери', path: '/plotery' }]} jsonLd={[{
   '@type': 'SoftwareApplication',
   name: 'LitoPlotest',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Windows',
   inLanguage: 'uk',
-  url: 'https://litopys.pro/litopys/litoplotest',
+  url: 'https://litopys.pro/plotery',
   description: 'Безкоштовна утиліта для перевірки плотера: пошук, опитування плати, перевірка двигунів і звіт.',
   publisher: { '@id': 'https://litopys.pro/#org' },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'UAH' },
@@ -63,16 +64,48 @@ const groups = [
   <!-- ══ HERO ══ -->
   <section class="hero-page">
     <div class="hero-bg"></div>
-    <div class="container hero-grid">
+    <div class="container">
+      <p class="eyebrow fade-up">Плотери</p>
+      <h1 class="fade-up" style="--d:.05s">Яким плотером<br/>пише Літопис.</h1>
+      <p class="hero-sub fade-up" style="--d:.1s">Літопис працює з плотерами Silhouette Portrait. Для інших плотерів, зокрема зібраних самостійно, є безкоштовна утиліта LitoPlotest.</p>
+    </div>
+  </section>
+
+  <!-- ══ КОМПЛЕКТ ══ -->
+  <section class="section-kit">
+    <div class="container">
+      <h2 class="section-title fade-up">Необхідний комплект</h2>
+      <div class="kit-grid">
+        <div class="kit-card fade-up">
+          <div class="kit-icon-wrap"><img src="/icon-file-stack.svg" alt="" class="kit-svg" /></div>
+          <h3>Літопис</h3>
+          <p class="body-text">Програма для ноутбука або ПК на Windows. У ній ви оформлюєте документ: заповнюєте поля, перевіряєте і готуєте сторінку.</p>
+        </div>
+        <div class="kit-card fade-up" style="--d:.08s">
+          <div class="kit-icon-wrap"><img src="/icon-pencil-sparkles.svg" alt="" class="kit-svg" /></div>
+          <h3>Плотер Silhouette Portrait 4</h3>
+          <p class="body-text">Пише ручкою на папері те, що ви оформили в Літописі. Купується окремо в магазині техніки: ми продаємо лише ліцензії на програми.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ІНШИЙ ПЛОТЕР ══ -->
+  <section class="section-other" id="litoplotest">
+    <div class="container other-grid">
       <div>
         <p class="eyebrow fade-up">LitoPlotest · безкоштовно</p>
-        <h1 class="fade-up" style="--d:.05s">Інший плотер?<br/>Перевір, чи він підійде.</h1>
-        <p class="hero-sub fade-up" style="--d:.1s">Літопис працює з плотерами Silhouette Portrait. Для інших, зокрема зібраних самостійно, є LitoPlotest: утиліта знаходить плотер, опитує плату, перевіряє двигуни і складає звіт. Звіт допоможе нам написати драйвер для твого плотера.</p>
+        <h2 class="other-title fade-up" style="--d:.05s">У вас інший плотер?</h2>
+        <p class="hero-sub fade-up" style="--d:.1s">Якщо у вас інший плотер і Літопис його не розпізнає, завантажте утиліту LitoPlotest. Вона збере інформацію про ваш плотер, потрібну для створення драйвера. Перешліть звіт нам зручним вам способом.</p>
         <div class="hero-cta fade-up" style="--d:.15s">
-          <a href={DOWNLOAD} class="btn-primary">Завантажити LitoPlotest →</a>
-          <a href={MAIL} class="btn-ghost">Надіслати звіт</a>
+          <a href={DOWNLOAD} class="btn-primary" download>Завантажити LitoPlotest →</a>
         </div>
-        <p class="hero-note fade-up" style="--d:.2s">Windows 10/11, один файл без встановлення. Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» → «Виконати однаково». Звіт надсилай на <a href={MAIL}>info@litopys.pro</a>.</p>
+        <p class="send-label fade-up" style="--d:.18s">Надіслати звіт:</p>
+        <div class="send-row fade-up" style="--d:.2s">
+          <a href={MAIL} class="btn-ghost">Пошта info@litopys.pro</a>
+          <a href={WHATSAPP} class="btn-ghost" target="_blank" rel="noopener">WhatsApp +380 93 058 2908</a>
+        </div>
+        <p class="hero-note fade-up" style="--d:.22s">Windows 10/11, один файл без встановлення. Якщо Windows покаже «Windows захистила ваш ПК», натисніть «Докладніше» → «Виконати однаково».</p>
       </div>
       <img class="hero-shot fade-up" style="--d:.1s" src="/litoplotest-window.png" alt="Вікно LitoPlotest: знайдено плату GRBL, двигуни перевірено, вісь X відкалібровано" width="1138" height="947" />
     </div>
@@ -81,7 +114,7 @@ const groups = [
   <!-- ══ STEPS ══ -->
   <section class="section-steps">
     <div class="container">
-      <h2 class="section-title fade-up">Як користуватися</h2>
+      <h2 class="section-title fade-up">Як користуватися LitoPlotest</h2>
       <ol class="steps">
         {steps.map((s, i) => (
           <li class="step fade-up" style={`--d:${(i * 0.06).toFixed(2)}s`}>
@@ -120,10 +153,10 @@ const groups = [
   <section class="section-cta">
     <div class="container">
       <div class="cta-card fade-up">
-        <p class="eyebrow cta-eyebrow">Зібрав плотер сам?</p>
-        <h2>Перевір його<br/>за дві хвилини</h2>
-        <p class="cta-sub">Завантаж LitoPlotest, збережи звіт і надішли нам на info@litopys.pro.</p>
-        <a href={DOWNLOAD} class="btn-white">Завантажити →</a>
+        <p class="eyebrow cta-eyebrow">Зібрали плотер самі?</p>
+        <h2>Перевірте його<br/>за дві хвилини</h2>
+        <p class="cta-sub">Завантажте LitoPlotest, збережіть звіт і надішліть нам на пошту або у WhatsApp.</p>
+        <a href={DOWNLOAD} class="btn-white" download>Завантажити LitoPlotest →</a>
       </div>
     </div>
   </section>
@@ -161,7 +194,7 @@ const groups = [
     background: radial-gradient(40% 40% at 25% 20%, rgba(91,120,255,.16), transparent 70%), radial-gradient(32% 32% at 80% 55%, rgba(244,199,22,.08), transparent 70%);
     pointer-events: none;
   }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+  .other-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
   .hero-page h1 {
     font-size: clamp(1.9rem, 4vw, 3rem);
     font-weight: 800;
@@ -175,6 +208,21 @@ const groups = [
   .hero-note { margin-top: 1.25rem; font-size: .8125rem; color: var(--muted); line-height: 1.6; }
   .hero-note a { color: var(--yellow); }
   .hero-shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 64px rgba(0,0,0,.35); }
+  .hero-page .hero-sub { max-width: 640px; margin-bottom: 0; }
+
+  /* ── Комплект ── */
+  .section-kit { padding: 1rem 0 3rem; }
+  .kit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .kit-card { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 2.5rem; backdrop-filter: blur(8px); }
+  .kit-icon-wrap { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: rgba(91,120,255,.12); border-radius: 14px; margin-bottom: 1.5rem; }
+  .kit-svg { width: 26px; height: 26px; display: block; }
+  .kit-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: .75rem; letter-spacing: -.01em; }
+
+  /* ── Інший плотер ── */
+  .section-other { padding: 3rem 0; scroll-margin-top: 90px; }
+  .other-title { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--text); margin-bottom: 1.25rem; }
+  .send-label { margin: 1.5rem 0 .6rem; font-size: .875rem; font-weight: 600; color: var(--text); }
+  .send-row { display: flex; gap: .75rem; flex-wrap: wrap; }
 
   .btn-primary {
     display: inline-block;
@@ -239,7 +287,7 @@ const groups = [
   .fitem h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .4rem; letter-spacing: -.005em; }
 
   @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; }
+    .other-grid, .kit-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 700px) {

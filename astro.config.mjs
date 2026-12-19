@@ -16,5 +16,6 @@ export default defineConfig({
     '/litopys/tsiny': '/tsiny',
     '/demo': '/litopys/demo',
     '/shrifty': '/litopys/shrifty',
+    '/litopys/litoplotest': '/plotery',
   }
 });
