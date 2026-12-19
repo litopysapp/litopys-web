@@ -33,8 +33,9 @@ const groups = [
     icon: '/icon-pencil-sparkles.svg',
     title: 'Перевірка двигунів',
     items: [
-      { h: 'Лише з дозволу', p: 'Перед рухом програма питає дозволу. Відповіси «Ні» — на плату не піде жодної команди руху.' },
+      { h: 'Лише з дозволу', p: 'Перед рухом програма питає дозволу. Відповіси «Ні» — на плату не піде жодної команди руху. Кнопка «Стоп» зупиняє рух миттєво.' },
       { h: 'Маленький рух і назад', p: 'Кожен двигун зміщується на кілька міліметрів і повертається. Після кожного програма питає, чи він рухався.' },
+      { h: 'Калібрування', p: 'За бажанням: зсув на 30 мм із виміром лінійкою, напрямки осей, що робить з пером вісь Z, і розмір робочого поля.' },
     ],
   },
   {
@@ -71,9 +72,9 @@ const groups = [
           <a href={DOWNLOAD} class="btn-primary">Завантажити LitoPlotest →</a>
           <a href={MAIL} class="btn-ghost">Надіслати звіт</a>
         </div>
-        <p class="hero-note fade-up" style="--d:.2s">Windows 10/11, один файл без встановлення. Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» → «Виконати однаково».</p>
+        <p class="hero-note fade-up" style="--d:.2s">Windows 10/11, один файл без встановлення. Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» → «Виконати однаково». Звіт надсилай на <a href={MAIL}>info@litopys.pro</a>.</p>
       </div>
-      <img class="hero-shot fade-up" style="--d:.1s" src="/litoplotest-window.png" alt="Вікно LitoPlotest: знайдено плату GRBL, двигуни X і Y перевірено" width="1138" height="947" />
+      <img class="hero-shot fade-up" style="--d:.1s" src="/litoplotest-window.png" alt="Вікно LitoPlotest: знайдено плату GRBL, двигуни перевірено, вісь X відкалібровано" width="1138" height="947" />
     </div>
   </section>
 
@@ -172,6 +173,7 @@ const groups = [
   .hero-sub { font-size: 1.0625rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
   .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
   .hero-note { margin-top: 1.25rem; font-size: .8125rem; color: var(--muted); line-height: 1.6; }
+  .hero-note a { color: var(--yellow); }
   .hero-shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 64px rgba(0,0,0,.35); }
 
   .btn-primary {
