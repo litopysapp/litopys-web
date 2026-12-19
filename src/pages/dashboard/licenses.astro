@@ -47,7 +47,7 @@ if (Astro.request.method === 'POST') {
       if (data.ok) {
         const until = new Date(new Date(data.expiresAt).getTime() - 86400000)
           .toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
-        actionSuccess = `Промокод активовано: повний Літопис діє до ${until} включно. Перезапустіть Літопис на ПК, щоб зняти обмеження демо.`;
+        actionSuccess = `Промокод активовано: повний Litopys діє до ${until} включно. Перезапустіть Litopys на ПК, щоб зняти обмеження демо.`;
         promoValue = '';
       } else {
         actionError = PROMO_ERRORS[data.error] ?? 'Не вдалося активувати промокод. Спробуйте ще раз.';
@@ -119,11 +119,11 @@ function fmtDate(d: string | null | undefined) {
 }
 ---
 
-<Layout title="Ліцензія — Літопис" noHeader={true}>
+<Layout title="Ліцензія — Litopys" noHeader={true}>
   <div class="dash-wrap">
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <a href="/"><img src="/litopys-logo-light.png" alt="Літопис" /></a>
+        <a href="/"><img src="/litopys-logo-light.png" alt="Litopys" /></a>
       </div>
       <nav class="sidebar-nav">
         <a href="/dashboard" class="nav-item">
@@ -168,7 +168,7 @@ function fmtDate(d: string | null | undefined) {
       {(promoCodes.length > 0 || promoValue) && (
         <section class="card promo-card">
           <div class="card-header">
-            <h2>{promoCodes.length ? `🎁 ${promoCodes[0].days === 7 ? 'Тиждень' : `${promoCodes[0].days} дн.`} повного Літопису безкоштовно` : 'Промокод'}</h2>
+            <h2>{promoCodes.length ? `🎁 ${promoCodes[0].days === 7 ? 'Тиждень' : `${promoCodes[0].days} дн.`} повного Litopys безкоштовно` : 'Промокод'}</h2>
           </div>
           {promoCodes.length > 0 && (
             <p class="promo-text">Ваш промокод діє до {new Date(promoCodes[0].validUntil).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' })}. Дні рахуються від активації.</p>

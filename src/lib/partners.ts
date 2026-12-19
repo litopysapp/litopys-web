@@ -37,7 +37,7 @@ export const PARTNERS: Partner[] = [
     icon: '/partners/opora.png',
     popup: {
       title: 'Опора — питання військової служби',
-      subtitle: 'Партнер Літопису · A0000.com.ua',
+      subtitle: 'Партнер Litopys · A0000.com.ua',
       bg: '#304736',
       fg: '#f7f6f1',
       circle: '#f7f6f1',

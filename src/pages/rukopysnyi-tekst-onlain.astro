@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 // Безкоштовний генератор «текст від руки»: усе рахується в браузері (canvas),
-// текст нікуди не надсилається. Шрифти — /fonts/free (OFL, без змін) і почерк Літопису.
+// текст нікуди не надсилається. Шрифти — /fonts/free (OFL, без змін) і почерк Litopys.
 const faq = [
   {
     q: 'Це справді безкоштовно?',
@@ -22,7 +22,7 @@ const faq = [
   },
   {
     q: 'А можна, щоб текст написала справжня ручка на папері?',
-    a: 'Так. Програма Літопис передає текст плотеру Silhouette Portrait 4, і він пише сторінку звичайною ручкою вашим почерком. Від написаного від руки таку сторінку не відрізнити.',
+    a: 'Так. Програма Litopys передає текст плотеру Silhouette Portrait 4, і він пише сторінку звичайною ручкою вашим почерком. Від написаного від руки таку сторінку не відрізнити.',
   },
   {
     q: 'Як перетворити друкований текст на рукописний?',
@@ -149,9 +149,9 @@ const jsonLd = [
           <span class="more">Про LitoGraph →</span>
         </a>
         <a class="card card-dark" href="/litopys/yak-pratsyuye">
-          <p class="eyebrow">Літопис</p>
+          <p class="eyebrow">Litopys</p>
           <h2>Потрібно ручкою на папері?</h2>
-          <p>Літопис передає текст плотеру, і той пише сторінку справжньою ручкою вашим почерком. Журнали, бланки, таблиці — без мозолів.</p>
+          <p>Litopys передає текст плотеру, і той пише сторінку справжньою ручкою вашим почерком. Журнали, бланки, таблиці — без мозолів.</p>
           <span class="more">Як це працює →</span>
         </a>
       </div>
@@ -164,7 +164,7 @@ const jsonLd = [
       </ol>
 
       <h2 class="h2">Почерки</h2>
-      <p class="body-text">Усі почерки мають повну українську абетку. «Літопис» — справжній оцифрований почерк, решта — вільні шрифти під ліцензією SIL Open Font License (<a href="/fonts/free/OFL.txt">текст ліцензій</a>). Детальніше про них — у статті <a href="/statti/bezkoshtovni-rukopysni-shryfty">«Безкоштовні рукописні шрифти з українськими літерами»</a>.</p>
+      <p class="body-text">Усі почерки мають повну українську абетку. «Litopys» — справжній оцифрований почерк, решта — вільні шрифти під ліцензією SIL Open Font License (<a href="/fonts/free/OFL.txt">текст ліцензій</a>). Детальніше про них — у статті <a href="/statti/bezkoshtovni-rukopysni-shryfty">«Безкоштовні рукописні шрифти з українськими літерами»</a>.</p>
 
       <h2 class="h2">Питання й відповіді</h2>
       <div class="faq">
@@ -295,7 +295,7 @@ const jsonLd = [
   type FontDef = { id: string; name: string; file: string; xh: number; cursive?: boolean; missing?: string };
   const FONTS: FontDef[] = [
     { id: 'caveat', name: 'Caveat', file: '/fonts/free/Caveat.ttf', xh: 0.375 },
-    { id: 'litopys', name: 'Літопис', file: '/fonts/OleksiiFull-Regular.otf', xh: 0.455, missing: '«»—–…₴' },
+    { id: 'litopys', name: 'Litopys', file: '/fonts/OleksiiFull-Regular.otf', xh: 0.455, missing: '«»—–…₴' },
     { id: 'badscript', name: 'Bad Script', file: '/fonts/free/BadScript-Regular.ttf', xh: 0.505, cursive: true },
     { id: 'marck', name: 'Marck Script', file: '/fonts/free/MarckScript-Regular.ttf', xh: 0.385, cursive: true, missing: 'ʼ₴' },
     { id: 'neucha', name: 'Neucha', file: '/fonts/free/Neucha.ttf', xh: 0.5, missing: 'ʼ₴' },
@@ -309,7 +309,7 @@ const jsonLd = [
 
 Цей текст ніхто не писав рукою — його намалював сайт litopys.pro. Введіть свій текст, оберіть почерк, колір ручки й папір, а потім завантажте сторінку як картинку або PDF.
 
-Хочете, щоб текст писався вашим власним почерком? Створіть свій шрифт у LitoGraph. А якщо треба, щоб сторінку справді написала ручка на папері, — Літопис із плотером зробить це за вас.`;
+Хочете, щоб текст писався вашим власним почерком? Створіть свій шрифт у LitoGraph. А якщо треба, щоб сторінку справді написала ручка на папері, — Litopys із плотером зробить це за вас.`;
 
   const W = 1240, H = 1754;            // A4 при 150 dpi
   const MM = W / 210;                   // пікселів в 1 мм

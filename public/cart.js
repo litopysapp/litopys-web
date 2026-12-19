@@ -11,9 +11,9 @@
   // знятий з продажу (прибирається з кошиків). Ціни й id — як ORDER_CATALOG
   // у server/src/app.js; сервер усе одно рахує сам.
   const PRICE_CATALOG = {
-    'litopys-trial': { name: 'Літопис — тестовий місяць', price: 1999 },
-    'litopys-license': { name: 'Літопис — ліцензія', price: 9999 },
-    'litopys-license-font': { name: 'Літопис — ліцензія + шрифт з твого почерку під ключ', price: 11999, retired: true },
+    'litopys-trial': { name: 'Litopys — тестовий місяць', price: 1999 },
+    'litopys-license': { name: 'Litopys — ліцензія', price: 9999 },
+    'litopys-license-font': { name: 'Litopys — ліцензія + шрифт з твого почерку під ключ', price: 11999, retired: true },
     'litopys-extra-user': { name: 'Додатковий користувач', price: 4998 },
     'font-individual': { name: 'Індивідуальний шрифт', price: 2499 },
     'font-litopys-1': { name: 'Шрифт Litopys-1', price: 2499 },

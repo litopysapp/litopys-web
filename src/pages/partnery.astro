@@ -2,19 +2,19 @@
 import Layout from '../layouts/Layout.astro';
 import { PARTNERS, markBg } from '../lib/partners';
 
-const description = `Партнери Літопису та LitoGraph: ${PARTNERS.map((p) => `${p.name} (${p.domain})`).join(', ')}. Проєкти, яким ми довіряємо й радимо.`;
+const description = `Партнери Litopys та LitoGraph: ${PARTNERS.map((p) => `${p.name} (${p.domain})`).join(', ')}. Проєкти, яким ми довіряємо й радимо.`;
 const itemList = {
   '@type': 'ItemList',
-  name: 'Партнери Літопису',
+  name: 'Партнери Litopys',
   itemListElement: PARTNERS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url })),
 };
 ---
-<Layout title="Партнери Літопису та LitoGraph" description={description} breadcrumbs={[{ name: 'Партнери', path: '/partnery' }]} jsonLd={[itemList]}>
+<Layout title="Партнери Litopys та LitoGraph" description={description} breadcrumbs={[{ name: 'Партнери', path: '/partnery' }]} jsonLd={[itemList]}>
   <div class="list-bg"></div>
   <section class="list">
     <p class="eyebrow">Партнери</p>
     <h1>Проєкти, з якими ми співпрацюємо</h1>
-    <p class="lead">Ми радимо їх так само, як радимо Літопис. Той самий список — на <a href="https://litograph.pro/partnery/">litograph.pro</a>.</p>
+    <p class="lead">Ми радимо їх так само, як радимо Litopys. Той самий список — на <a href="https://litograph.pro/partnery/">litograph.pro</a>.</p>
     <div class="grid">
       {PARTNERS.map((p) => (
         <article class="item">

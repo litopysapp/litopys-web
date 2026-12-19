@@ -6,7 +6,7 @@ import PartnersCarousel from '../components/PartnersCarousel.astro';
 const WORDS = ['заява', 'рапорт', 'акт', 'журнал обліку', 'довідка', 'протокол', 'розписка', 'опис', 'лист'];
 const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline: (i + shift) % 3 === 1 }));
 ---
-<Layout title="Літопис — будь-які документи ручкою через плотер | Litopys Suite" description="Літопис пише будь-які документи справжньою ручкою через плотер, вашим почерком. Повністю офлайн. LitoScan — сканування PDF, LitoGraph — шрифт з вашого почерку.">
+<Layout title="Litopys — будь-які документи ручкою через плотер | Litopys Suite" description="Litopys пише будь-які документи справжньою ручкою через плотер, вашим почерком. Повністю офлайн. LitoScan — сканування PDF, LitoGraph — шрифт з вашого почерку.">
 
   <!-- ══ HERO ══ -->
   <section class="hero">
@@ -22,9 +22,9 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
         <div class="chips"><span><b>Офлайн</b> — без хмар</span><span><b>Будь-які документи</b> · свої шаблони</span><span><b>Ручкою</b> через плотер</span></div>
       </div>
 
-      <div class="demo" aria-label="Як працює Літопис: запис набирається в програмі й з'являється від руки в журналі">
+      <div class="demo" aria-label="Як працює Litopys: запис набирається в програмі й з'являється від руки в журналі">
         <div class="app rise">
-          <div class="app-bar"><i></i><i></i><i></i><span>Літопис · Журнал обліку</span></div>
+          <div class="app-bar"><i></i><i></i><i></i><span>Litopys · Журнал обліку</span></div>
           <div class="app-body">
             <div class="fld"><label>Дата, час</label><div id="f1"></div></div>
             <div class="fld big"><label>Зміст запису</label><div id="f2"></div></div>
@@ -58,11 +58,11 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
     <div class="prod">
       <a class="p p-main rise" href="/litopys">
         <div class="p-logo"><img src="/logo-litopys.png" alt="" width="44" height="44" /><span class="p-tag">Ручка — зброя писаря</span></div>
-        <h3>Літопис</h3>
+        <h3>Litopys</h3>
         <p>Офлайн-редактор документів: готові шаблони журналів і бланків або власний шаблон, з друком ручкою через плотер.</p>
         <div class="note" aria-hidden="true"><span>20.11 — прийнято 12 вхідних листів,</span><span>усі зареєстровано в журналі.</span><span class="sig">Секретар ✓</span></div>
         <div class="feats"><span><b>Готові шаблони</b>журнали й бланки</span><span><b>Свої документи</b>будь-який бланк</span><span><b>Ваш почерк</b>з 3 варіантами літер</span><span><b>Без інтернету</b>усе на вашому диску</span></div>
-        <span class="p-go">Перейти до Літопису</span>
+        <span class="p-go">Перейти до Litopys</span>
       </a>
       <a class="p rise" href="/litoscan">
         <div class="p-logo"><img src="/logo-litoscan.png" alt="" width="44" height="44" /><span class="p-tag">Сканування без клопоту</span></div>
@@ -74,7 +74,7 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
       <a class="p rise" href="/litograph">
         <div class="p-logo"><img src="/logo-litograph.png" alt="" width="44" height="44" /><span class="p-tag">Твій почерк — шрифтом</span></div>
         <h3>LitoGraph</h3>
-        <p>Рукописний шрифт зі сканів або малювання від руки — одразу готовий для Літопису.</p>
+        <p>Рукописний шрифт зі сканів або малювання від руки — одразу готовий для Litopys.</p>
         <div class="mini mini-font" aria-hidden="true">{[...'АБВГҐДЕЄЖЗИІ'].map((c, i) => (<span style={`animation-delay:${(i * 0.2).toFixed(1)}s`}>{c}</span>))}</div>
         <span class="p-go">Перейти до LitoGraph</span>
       </a>
@@ -85,7 +85,7 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
   <section class="block wrap" id="how">
     <div class="block-head rise"><span class="eyebrow">Як це працює</span><h2 class="h2">Пишеш один раз — <span class="hw">далі плотер</span></h2></div>
     <div class="how">
-      <div class="step rise"><h3>Вводиш текст</h3><p>Заповнюєш журнал чи бланк у Літописі — як звичайний документ на комп’ютері.</p></div>
+      <div class="step rise"><h3>Вводиш текст</h3><p>Заповнюєш журнал чи бланк у Litopys — як звичайний документ на комп’ютері.</p></div>
       <div class="step rise"><h3>Обираєш почерк</h3><p>Готовий рукописний шрифт або твій власний з LitoGraph — по 3 варіанти кожної літери.</p></div>
       <div class="step rise"><h3>Плотер пише ручкою</h3><p>Справжня ручка, справжній аркуш. Документ виглядає заповненим від руки.</p></div>
     </div>
@@ -94,7 +94,7 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
   <section class="block wrap">
     <div class="why">
       <div class="rise"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H8a5 5 0 0 1-1.6-9.74"/><path d="M9.3 5.6A6 6 0 0 1 17 9.5h.5a4 4 0 0 1 2.9 6.75"/><path d="M3 3l18 18"/></svg></span><b>Повністю офлайн</b><p>Жодних хмар. Усі файли — на вашому диску, під вашим контролем.</p></div>
-      <div class="rise"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M17 6l3 3"/><path d="M15 8l2 2"/></svg></span><b>Один акаунт</b><p>Один вхід для Літопису, LitoScan і LitoGraph — без повторної реєстрації.</p></div>
+      <div class="rise"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M17 6l3 3"/><path d="M15 8l2 2"/></svg></span><b>Один акаунт</b><p>Один вхід для Litopys, LitoScan і LitoGraph — без повторної реєстрації.</p></div>
       <div class="rise"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><b>Зроблено в Україні</b><p>Розробляється й підтримується українською командою.</p></div>
     </div>
   </section>
@@ -115,7 +115,7 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
   <section class="final wrap">
     <span class="eyebrow">Спробуй без встановлення</span>
     <p class="big">Дозволь пальцям вижити.</p>
-    <p class="sub">Демо Літопису працює прямо в браузері — без реєстрації й завантажень.</p>
+    <p class="sub">Демо Litopys працює прямо в браузері — без реєстрації й завантажень.</p>
     <div class="cta"><a class="btn btn-y" href="/litopys/demo">Відкрити демо</a><a class="btn btn-g" href="/zavantazhennia">Завантажити</a></div>
   </section>
 </Layout>
@@ -263,7 +263,7 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
 </style>
 
 <script>
-  // Набираємо запис у «Літописі» → рядок з'являється від руки в журналі (без WebGL, кілька КБ).
+  // Набираємо запис у «Litopys» → рядок з'являється від руки в журналі (без WebGL, кілька КБ).
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ENTRIES = [
     ['20.11.2026 09:00', 'Прийнято вхідну кореспонденцію — 12 листів, усі зареєстровано.', 'Секретар'],

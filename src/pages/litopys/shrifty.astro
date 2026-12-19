@@ -8,9 +8,9 @@ const fonts = [
   { name: 'Litopys-4', preview: '/font-previews/Litopys-4.gif' },
 ];
 ---
-<Layout title="Рукописні шрифти для Літопису — готові почерки по 2 499 грн" description="Готові українські рукописні шрифти для Літопису з трьома варіантами кожної літери. Перегляньте зразки почерків або замовте шрифт зі свого почерку — 2 499 грн." breadcrumbs={[{ name: 'Програма Літопис', path: '/litopys' }, { name: 'Шрифти', path: '/litopys/shrifty' }]} jsonLd={[{
+<Layout title="Рукописні шрифти для Litopys — готові почерки по 2 499 грн" description="Готові українські рукописні шрифти для Litopys з трьома варіантами кожної літери. Перегляньте зразки почерків або замовте шрифт зі свого почерку — 2 499 грн." breadcrumbs={[{ name: 'Програма Litopys', path: '/litopys' }, { name: 'Шрифти', path: '/litopys/shrifty' }]} jsonLd={[{
   '@type': 'ItemList',
-  name: 'Рукописні шрифти для Літопису',
+  name: 'Рукописні шрифти для Litopys',
   itemListElement: fonts.map((f, i) => ({
     '@type': 'ListItem',
     position: i + 1,
@@ -19,7 +19,7 @@ const fonts = [
       name: `Рукописний шрифт ${f.name}`,
       image: `https://litopys.pro${f.preview}`,
       url: `https://litograph.pro/shryfty/${f.name.toLowerCase()}/`,
-      brand: { '@type': 'Brand', name: 'Літопис' },
+      brand: { '@type': 'Brand', name: 'Litopys' },
       offers: { '@type': 'Offer', price: '2499', priceCurrency: 'UAH', availability: 'https://schema.org/InStock', url: 'https://litopys.pro/litopys/shrifty' },
     },
   })),
@@ -30,7 +30,7 @@ const fonts = [
     <div class="hero-bg"></div>
     <div class="container">
       <p class="eyebrow fade-up">Шрифти</p>
-      <h1 class="fade-up" style="--d:.05s">Обери готовий почерк<br/>для Літопису.</h1>
+      <h1 class="fade-up" style="--d:.05s">Обери готовий почерк<br/>для Litopys.</h1>
       <p class="hero-sub fade-up" style="--d:.1s">Кілька рукописних варіантів на вибір. Не підійшло жодне — замов індивідуальний зі свого почерку.</p>
     </div>
   </section>
@@ -40,7 +40,7 @@ const fonts = [
     <div class="container">
       <div class="promo-banner promo-on fade-up">
         <span class="promo-banner-badge">🎄 До Різдва</span>
-        <p class="promo-banner-text">До 25 грудня до повної ліцензії Літопис — <strong>місяць LitoGraph у подарунок</strong>: зроби шрифт зі свого почерку сам. А кожен шрифт тепер — <strong>2&nbsp;499&nbsp;грн</strong>.</p>
+        <p class="promo-banner-text">До 25 грудня до повної ліцензії Litopys — <strong>місяць LitoGraph у подарунок</strong>: зроби шрифт зі свого почерку сам. А кожен шрифт тепер — <strong>2&nbsp;499&nbsp;грн</strong>.</p>
       </div>
       <div class="promo-banner promo-off fade-up">
         <span class="promo-banner-badge">Нові ціни</span>
@@ -76,7 +76,7 @@ const fonts = [
     <div class="container">
       <div class="cta-card fade-up">
         <p class="eyebrow cta-eyebrow">Готові спробувати?</p>
-        <h2>Відкрийте Літопис<br/>прямо зараз</h2>
+        <h2>Відкрийте Litopys<br/>прямо зараз</h2>
         <p class="cta-sub">Протестуйте редактор у браузері — без реєстрації та завантажень.</p>
         <a href="/litopys/demo" class="btn-white">Відкрити демо →</a>
       </div>
