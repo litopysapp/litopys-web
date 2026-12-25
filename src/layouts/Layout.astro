@@ -112,9 +112,11 @@ const partnerPopup = {
     {!fullPage && PARTNER_POPUPS.length > 0 && <script is:inline src="/partner-popup.js" defer></script>}
     <style is:global>
       /* Дизайн «нічна майстерня» — той самий, що на litograph.pro: темно-синій, жовтий,
-         Unbounded (заголовки) + Onest (текст) + Caveat (рукописні акценти). Шрифти — свої файли (OFL). */
+         Unbounded (заголовки) + Onest (текст) + Litopys Hand (рукописні акценти, наш шрифт; запасний — Caveat). Шрифти — свої файли. */
       @font-face { font-family: "Caveat"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("/fonts/caveat-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
       @font-face { font-family: "Caveat"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("/fonts/caveat-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      /* Litopys-1, урізаний до символів головної (scripts/hand-font-subset.py); одне накреслення, тож 400–700 без штучного жирного */
+      @font-face { font-family: "Litopys Hand"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/litopys-1-hand.woff") format("woff"); }
       @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/onest-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
       @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/onest-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       @font-face { font-family: "Unbounded"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("/fonts/unbounded-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -129,7 +131,7 @@ const partnerPopup = {
         --paper: #f7f3e9; --ink: #1d3594; --ok: #4ade80; --err: #ff7a7a; --warn: #fcd34d;
         --f-disp: "Unbounded", "Onest", system-ui, sans-serif;
         --f-body: "Onest", -apple-system, "Segoe UI", system-ui, sans-serif;
-        --f-hand: "Caveat", "Segoe Script", cursive;
+        --f-hand: "Litopys Hand", "Caveat", "Segoe Script", cursive;
         /* старі назви — на них спираються сторінки */
         --text-secondary: var(--muted); --text-tertiary: #6f7290; --border: var(--line2); --border-subtle: var(--line);
         --bg-subtle: var(--glass); --bg-card: var(--glass); --surface: var(--glass);
