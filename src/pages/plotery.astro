@@ -6,6 +6,20 @@ const DOWNLOAD = '/downloads/LitoPlotest.exe';
 const MAIL = 'mailto:info@litopys.pro?subject=' + encodeURIComponent('Звіт LitoPlotest');
 const WHATSAPP = 'https://wa.me/380930582908';
 
+// Схеми «як класти аркуш» лежать у public/downloads/silhouette/. Ширина — за відкритим драйвером Silhouette.
+const SCHEMES = '/downloads/silhouette/';
+const models = [
+  { name: 'Portrait 4', file: 'portrait-4', w: 216 },
+  { name: 'Cameo 4', file: 'cameo-4', w: 305, fresh: true },
+  { name: 'Cameo 4 Plus', file: 'cameo-4-plus', w: 372, fresh: true },
+  { name: 'Cameo 4 Pro', file: 'cameo-4-pro', w: 600, fresh: true },
+  { name: 'Cameo 5', file: 'cameo-5', w: 330, fresh: true },
+  { name: 'Cameo 5 Plus', file: 'cameo-5-plus', w: 372, fresh: true },
+  { name: 'Cameo 5 Alpha', file: 'cameo-5-alpha', w: 330, fresh: true },
+  { name: 'Cameo 5 Alpha Plus', file: 'cameo-5-alpha-plus', w: 372, fresh: true },
+  { name: 'Cameo Pro MK II', file: 'cameo-pro-mk-ii', w: 609, fresh: true },
+];
+
 const steps = [
   { h: 'Підключіть плотер', p: 'Під’єднайте плотер до ПК і ввімкніть живлення.' },
   { h: 'Запустіть LitoPlotest', p: 'Один файл, встановлювати нічого не треба. Можна запускати з флешки.' },
@@ -37,6 +51,7 @@ const groups = [
       { h: 'Лише з дозволу', p: 'Перед рухом програма питає дозволу. Відповісте «Ні» — на плату не піде жодної команди руху. Кнопка «Стоп» зупиняє рух миттєво.' },
       { h: 'Маленький рух і назад', p: 'Кожен двигун зміщується на кілька міліметрів і повертається. Після кожного програма питає, чи він рухався.' },
       { h: 'Калібрування', p: 'За бажанням: зсув на 30 мм із виміром лінійкою, напрямки осей, що робить з пером вісь Z, і розмір робочого поля.' },
+      { h: 'Перо і письмо', p: 'Покладіть аркуш і вставте ручку: програма знайде, на якій висоті перо торкається паперу і на яку його піднімати, перевірить паузу після опускання, швидкість письма, люфт і пропуск кроків. Наприкінці — готові значення для драйвера.' },
     ],
   },
   {
@@ -49,7 +64,7 @@ const groups = [
   },
 ];
 ---
-<Layout title="Плотери для Litopys: Silhouette Portrait 4 та інші" description="Litopys працює з плотером Silhouette Portrait 4. Інший плотер, зокрема зібраний самостійно, перевірить безкоштовна утиліта LitoPlotest: вона збере інформацію для створення драйвера." breadcrumbs={[{ name: 'Плотери', path: '/plotery' }]} jsonLd={[{
+<Layout title="Плотери для Litopys: Silhouette Portrait 4, Cameo 4 і Cameo 5" description="Litopys працює з плотерами Silhouette Portrait 4, Cameo 4 і Cameo 5. Схеми, як класти аркуш А4 на килимок. Інший плотер, зокрема зібраний самостійно, перевірить безкоштовна утиліта LitoPlotest: вона збере інформацію для створення драйвера." breadcrumbs={[{ name: 'Плотери', path: '/plotery' }]} jsonLd={[{
   '@type': 'SoftwareApplication',
   name: 'LitoPlotest',
   applicationCategory: 'UtilitiesApplication',
@@ -67,7 +82,7 @@ const groups = [
     <div class="container">
       <p class="eyebrow fade-up">Плотери</p>
       <h1 class="fade-up" style="--d:.05s">Яким плотером<br/>пише Litopys.</h1>
-      <p class="hero-sub fade-up" style="--d:.1s">Litopys працює з плотерами Silhouette Portrait. Для інших плотерів, зокрема зібраних самостійно, є безкоштовна утиліта LitoPlotest.</p>
+      <p class="hero-sub fade-up" style="--d:.1s">Litopys працює з плотерами Silhouette Portrait 4, Cameo 4 і Cameo 5. Для інших плотерів, зокрема зібраних самостійно, є безкоштовна утиліта LitoPlotest.</p>
     </div>
   </section>
 
@@ -83,9 +98,38 @@ const groups = [
         </div>
         <div class="kit-card fade-up" style="--d:.08s">
           <div class="kit-icon-wrap"><img src="/icon-pencil-sparkles.svg" alt="" class="kit-svg" /></div>
-          <h3>Плотер Silhouette Portrait 4</h3>
-          <p class="body-text">Пише ручкою на папері те, що ви оформили в Litopys. Купується окремо в магазині техніки: ми продаємо лише ліцензії на програми.</p>
+          <h3>Плотер Silhouette</h3>
+          <p class="body-text">Portrait 4, Cameo 4 або Cameo 5 — <a href="#silhouette">які моделі підходять</a>. Пише ручкою на папері те, що ви оформили в Litopys. Купується окремо в магазині техніки: ми продаємо лише ліцензії на програми.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SILHOUETTE ДЛЯ А4 ══ -->
+  <section class="section-models" id="silhouette">
+    <div class="container">
+      <h2 class="section-title fade-up">Які Silhouette підходять для А4</h2>
+      <p class="body-text models-lead fade-up">Litopys пише документи на аркушах А4, книжкових і альбомних. Аркуш має вміститися по ширині робочого поля плотера. Для кожної моделі є схема: як класти аркуш на килимок і як перевірити, що текст ляже на місце.</p>
+      <div class="models-card fade-up">
+        <table class="models">
+          <thead><tr><th>Модель</th><th>Робоча ширина</th><th><span class="sr-only">Схема</span></th></tr></thead>
+          <tbody>
+            {models.map((m) => (
+              <tr>
+                <td><span class="m-name">Silhouette {m.name}</span>{m.fresh && <span class="tag">нова підтримка</span>}</td>
+                <td class="num">{m.w} мм</td>
+                <td class="dl"><a href={SCHEMES + m.file + '.pdf'} download={m.name + ' — як класти аркуш.pdf'}>Схема PDF</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="models-notes">
+        <p class="body-text fade-up"><b>Нова підтримка.</b> Cameo 4 і Cameo 5 Litopys розпізнає з версії 3.0.6. Перед першим друком зробіть у вікні плотера «Пробний прохід (хрестики)» і за потреби підберіть зсув аркуша.</p>
+        <p class="body-text fade-up"><b>Не підходять.</b> Portrait 3: його робоче поле 203 мм вужче за аркуш А4. Cameo 1–3 і Portrait 1–2: Litopys їх не розпізнає.</p>
+      </div>
+      <div class="hero-cta fade-up">
+        <a href={SCHEMES + 'silhouette-a4.pdf'} class="btn-ghost" download="Плотери Silhouette для А4.pdf">Загальна схема для всіх моделей (PDF)</a>
       </div>
     </div>
   </section>
@@ -217,6 +261,31 @@ const groups = [
   .kit-icon-wrap { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: rgba(91,120,255,.12); border-radius: 14px; margin-bottom: 1.5rem; }
   .kit-svg { width: 26px; height: 26px; display: block; }
   .kit-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: .75rem; letter-spacing: -.01em; }
+
+  /* ── Silhouette для А4 ── */
+  .kit-card a { color: var(--yellow); }
+  .section-models { padding: 1rem 0 3rem; scroll-margin-top: 90px; }
+  .models-lead { max-width: 720px; margin-bottom: 1.5rem; }
+  .models-card { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: .5rem 1.5rem; backdrop-filter: blur(8px); }
+  .models { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .models th { text-align: left; font-size: .8125rem; font-weight: 600; color: var(--muted); padding: .9rem .75rem; border-bottom: 1px solid var(--line); }
+  .models td { padding: .8rem .75rem; border-bottom: 1px solid var(--line); color: var(--text2); vertical-align: middle; }
+  .models tr:last-child td { border-bottom: 0; }
+  .models .m-name { color: var(--text); font-weight: 600; }
+  .models .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .models .dl { text-align: right; white-space: nowrap; }
+  .models .dl a { color: var(--yellow); font-weight: 600; }
+  .models .dl a:hover { text-decoration: underline; }
+  .tag { display: inline-block; margin-left: .6rem; padding: .1rem .55rem; border-radius: 50px; font-size: .75rem; color: var(--text2); border: 1px solid var(--line2); white-space: nowrap; }
+  .models-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin: 1.5rem 0; }
+  .models-notes b { color: var(--text); font-weight: 600; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 700px) {
+    .models-card { padding: .25rem .75rem; }
+    .models th:nth-child(2), .models td.num { display: none; }
+    .tag { display: block; margin: .3rem 0 0; width: fit-content; }
+    .models-notes { grid-template-columns: 1fr; }
+  }
 
   /* ── Інший плотер ── */
   .section-other { padding: 3rem 0; scroll-margin-top: 90px; }
