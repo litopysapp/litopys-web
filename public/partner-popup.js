@@ -19,8 +19,9 @@
  *   - хрестик — не показувати цього партнера 30 днів;
  *   - перехід (клік по плашці) — не показувати до кінця відвідування (сесії вкладки),
  *     наступного разу плашка з'явиться знову;
- *   - кілька партнерів — на кожне відвідування випадково обирається один із тих,
- *     кого ще не закривали; у межах відвідування він не змінюється;
+ *   - кілька партнерів — плашки змінюються по черзі кожні 5 с з плавною анімацією
+ *     (пауза, поки на плашці миша чи фокус); наступна сторінка продовжує з наступного;
+ *     хрестик закриває всю плашку (усіх партнерів у черзі) на 30 днів;
  *   - на телефоні — на всю ширину внизу;
  *   - події GTM: partner_popup_show / partner_popup_click / partner_popup_close.
  */
@@ -28,7 +29,7 @@
   var cfg = window.PARTNER_POPUP;
   if (!cfg || !cfg.partners || !cfg.partners.length) return;
 
-  var DAY = 864e5, HIDE_DAYS = 30, FIRST_DELAY = 12000, NEXT_DELAY = 1500;
+  var DAY = 864e5, HIDE_DAYS = 30, FIRST_DELAY = 12000, NEXT_DELAY = 1500, ROTATE = 5000, FADE = 350;
   var KEY = "partner-popup:", SEEN = "partner-popup-seen", CLICKED = "partner-popup-clicked:", PICK = "partner-popup-pick";
 
   function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
@@ -50,10 +51,11 @@
     return until < Date.now() && !get("sessionStorage", CLICKED + p.id);
   });
   if (!eligible.length) return;
-  var picked = get("sessionStorage", PICK);
-  var partner = eligible.filter(function (p) { return p.id === picked; })[0] ||
-    eligible[Math.floor(Math.random() * eligible.length)];
-  set("sessionStorage", PICK, partner.id);
+  // Початок черги: наступний після показаного на попередній сторінці, інакше випадковий.
+  var last = get("sessionStorage", PICK), idx = -1;
+  eligible.forEach(function (p, i) { if (p.id === last) idx = i; });
+  idx = idx < 0 ? Math.floor(Math.random() * eligible.length) : (idx + 1) % eligible.length;
+  var partner = eligible[idx];
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
@@ -63,7 +65,7 @@
     ".pp{position:fixed;z-index:250;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));" +
     "max-width:calc(100vw - 32px);border-radius:999px;padding:6px 44px 6px 6px;box-shadow:0 14px 36px rgba(20,30,24,.25);" +
     "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;transform:translateY(16px);opacity:0;" +
-    "transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}" +
+    "transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,background-color .35s,color .35s}" +
     ".pp.pp-on{transform:none;opacity:1}" +
     ".pp-link{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}" +
     ".pp-link:hover .pp-title{text-decoration:underline;text-underline-offset:3px}" +
@@ -80,7 +82,45 @@
     "bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:none}}" +
     "@media (prefers-reduced-motion:reduce){.pp{transition:none}}";
 
-  function hideFor(days) { set("localStorage", KEY + partner.id, String(Date.now() + days * DAY)); }
+  function hideFor(days) {
+    eligible.forEach(function (p) { set("localStorage", KEY + p.id, String(Date.now() + days * DAY)); });
+  }
+
+  var shown = {};
+  function fill(el) {
+    el.style.background = partner.bg;
+    el.style.color = partner.fg;
+    var link = el.querySelector(".pp-link");
+    link.href = partner.url;
+    link.innerHTML =
+      '<span class="pp-circle" style="background:' + esc(partner.circle) + '"><img src="' + esc(partner.icon) + '" alt="" width="23" height="23"></span>' +
+      '<span class="pp-text"><span class="pp-title">' + esc(partner.title) + '</span><span class="pp-sub">' + esc(partner.subtitle) + "</span></span>";
+    set("sessionStorage", PICK, partner.id);
+    if (!shown[partner.id]) { shown[partner.id] = 1; track("partner_popup_show", partner.id); }
+  }
+
+  // Черга: плавно сховати, підставити наступного партнера, плавно показати.
+  function rotate(el) {
+    if (eligible.length < 2) return;
+    var paused = false, timer;
+    function pause() { paused = true; }
+    function resume() { paused = false; }
+    el.addEventListener("mouseenter", pause);
+    el.addEventListener("mouseleave", resume);
+    el.addEventListener("focusin", pause);
+    el.addEventListener("focusout", resume);
+    timer = setInterval(function () {
+      if (paused || document.hidden || !el.isConnected) { if (!el.isConnected) clearInterval(timer); return; }
+      el.classList.remove("pp-on");
+      setTimeout(function () {
+        if (!el.isConnected) return;
+        idx = (idx + 1) % eligible.length;
+        partner = eligible[idx];
+        fill(el);
+        el.classList.add("pp-on");
+      }, FADE);
+    }, ROTATE);
+  }
 
   function render() {
     var style = document.createElement("style");
@@ -90,13 +130,8 @@
     var el = document.createElement("aside");
     el.className = "pp";
     el.setAttribute("aria-label", "Партнер");
-    el.style.background = partner.bg;
-    el.style.color = partner.fg;
-    el.innerHTML =
-      '<a class="pp-link" href="' + esc(partner.url) + '" target="_blank" rel="noopener">' +
-      '<span class="pp-circle" style="background:' + esc(partner.circle) + '"><img src="' + esc(partner.icon) + '" alt="" width="23" height="23"></span>' +
-      '<span class="pp-text"><span class="pp-title">' + esc(partner.title) + '</span><span class="pp-sub">' + esc(partner.subtitle) + "</span></span></a>" +
-      '<button class="pp-x" type="button" aria-label="Закрити">×</button>';
+    el.innerHTML = '<a class="pp-link" target="_blank" rel="noopener"></a><button class="pp-x" type="button" aria-label="Закрити">×</button>';
+    fill(el);
     document.body.appendChild(el);
 
     el.querySelector(".pp-link").addEventListener("click", function () {
@@ -113,7 +148,7 @@
 
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("pp-on"); }); });
     set("sessionStorage", SEEN, "1");
-    track("partner_popup_show", partner.id);
+    rotate(el);
   }
 
   // Не перекривати інші плашки (напр. cookie-банер): чекаємо, доки його сховають.

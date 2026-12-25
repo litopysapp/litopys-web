@@ -53,6 +53,13 @@ export const PARTNERS: Partner[] = [
     topics: ['Ціни на АЗС', 'Бензин і дизель', 'Автогаз', 'Карта АЗС', 'Калькулятор заправки'],
     icon: '/partners/palne.png',
     markBg: '#22d383',
+    popup: {
+      title: 'Пальне UA — ціни на АЗС сьогодні',
+      subtitle: 'Партнер Litopys · 20.com.ua',
+      bg: '#22d383',
+      fg: '#062116',
+      circle: '#f7f6f1',
+    },
   },
 ];
 
