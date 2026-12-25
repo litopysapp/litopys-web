@@ -100,6 +100,12 @@ const jsonLd = [
   .prose :global(b), .prose :global(strong) { color: var(--text); }
   .prose :global(.tip) { background: rgba(244,199,22,.08); border-left: 4px solid var(--yellow); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin: 1.5rem 0; }
   .prose :global(.tip p:last-child) { margin-bottom: 0; }
+  .prose :global(figure) { margin: 1.25rem 0 1.75rem; }
+  .prose :global(figure img) { display: block; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+  .prose :global(figure.narrow img) { max-width: 420px; }
+  .prose :global(figcaption) { margin-top: .5rem; font-size: .875rem; color: var(--muted); }
+  .prose :global(.dl-btn) { display: inline-block; background: var(--yellow); color: #0b0c1d; text-decoration: none; padding: .75rem 1.6rem; border-radius: 50px; font-weight: 600; margin: .25rem 0 1.25rem; }
+  .prose :global(.dl-btn:hover) { opacity: .85; }
   .prose :global(table) { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: .95rem; display: block; overflow-x: auto; }
   .prose :global(th), .prose :global(td) { border-bottom: 1px solid var(--line); padding: .6rem .75rem; text-align: left; vertical-align: top; }
   .prose :global(th) { color: var(--text); font-weight: 700; background: var(--glass); }
