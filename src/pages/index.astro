@@ -4,7 +4,7 @@ import PartnersCarousel from '../components/PartnersCarousel.astro';
 
 // Слова для бігучого рядка: рукописом і контуром, по черзі.
 const WORDS = ['заява', 'рапорт', 'акт', 'журнал обліку', 'довідка', 'протокол', 'розписка', 'опис', 'лист'];
-const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline: (i + shift) % 3 === 1 }));
+const row = (shift: number) => { let k = shift; return [...WORDS, ...WORDS].map((w, i) => { const outline = (i + shift) % 3 === 1; return { w, outline, f: outline ? 0 : (k++ % 4) + 1 }; }); };
 ---
 <Layout title="Litopys — будь-які документи ручкою через плотер | Litopys Suite" description="Litopys пише будь-які документи справжньою ручкою через плотер, вашим почерком. Повністю офлайн. LitoScan — сканування PDF, LitoGraph — шрифт з вашого почерку.">
 
@@ -48,8 +48,8 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
   </section>
 
   <div class="marquee" aria-hidden="true">
-    <div class="mq-row">{row(0).map((x) => (<><span class={x.outline ? 'o' : 'w'}>{x.outline ? x.w.toUpperCase() : x.w}</span><span class="s">✦</span></>))}</div>
-    <div class="mq-row rev">{row(2).map((x) => (<><span class={x.outline ? 'o' : 'w'}>{x.outline ? x.w.toUpperCase() : x.w}</span><span class="s">✦</span></>))}</div>
+    <div class="mq-row">{row(0).map((x) => (<><span class={x.outline ? 'o' : `w f${x.f}`}>{x.outline ? x.w.toUpperCase() : x.w}</span><span class="s">✦</span></>))}</div>
+    <div class="mq-row rev">{row(2).map((x) => (<><span class={x.outline ? 'o' : `w f${x.f}`}>{x.outline ? x.w.toUpperCase() : x.w}</span><span class="s">✦</span></>))}</div>
   </div>
 
   <!-- ══ ПРОДУКТИ ══ -->
@@ -186,6 +186,9 @@ const row = (shift: number) => [...WORDS, ...WORDS].map((w, i) => ({ w, outline:
   .mq-row.rev { animation-direction: reverse; animation-duration: 48s; }
   .mq-row span { white-space: nowrap; line-height: 1.1; }
   .mq-row .w { font: 700 clamp(2.1rem, 4.6vw, 3.8rem)/1.1 var(--f-hand); }
+  .mq-row .w.f2 { font-family: "Litopys Hand F2", var(--f-hand); }
+  .mq-row .w.f3 { font-family: "Litopys Hand F3", var(--f-hand); }
+  .mq-row .w.f4 { font-family: "Litopys Hand F4", var(--f-hand); }
   .mq-row .s { color: var(--yellow); font-size: 1.5rem; }
   .mq-row .o { font: 800 clamp(1.5rem, 3.4vw, 2.8rem)/1 var(--f-disp); color: transparent; -webkit-text-stroke: 1.2px rgba(244,242,234,.38); letter-spacing: -.03em; }
   @keyframes mq { to { transform: translateX(-50%); } }

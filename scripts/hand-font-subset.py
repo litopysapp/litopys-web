@@ -3,7 +3,7 @@
 цифри й розділові знаки, що трапляються на головній (там усі рукописні написи, частину
 пише скрипт — тому береться весь файл, а не лише розмітка). Повний платний шрифт на сайт не йде.
 
-  python scripts/hand-font-subset.py <тека з Litopys-1-1.otf>
+  python scripts/hand-font-subset.py <тека з розпакованими Litopys-1..4 (zip з Fonts/)>
 
 Змінили рукописні написи на головній — запустіть знову, інакше нові літери впадуть на Caveat.
 """
@@ -33,3 +33,17 @@ sub.populate(text=text)
 sub.subset(font)
 subset.save_font(font, OUT, opts)
 print("ok", len(text), "символів,", os.path.getsize(OUT), "байт")
+
+# почерки Litopys-2..4 — лише для бігучого рядка: літери зі списку WORDS
+import re
+words = re.search(r"const WORDS = \[(.*?)\];", src).group(1)
+mq = "".join(sorted({c for c in words if c.isalpha() and not ("a" <= c.lower() <= "z")})) + " "
+assert "ж" in mq and "з" in mq, "не знайшов WORDS бігучого рядка в index.astro"
+for name, file in (("litopys-2-mq", "Litopys-2-1.otf"), ("litopys-3-mq", "Litopys-3-variant1.otf"), ("litopys-4-mq", "Litopys-4-1.ttf")):
+    out = os.path.join(os.path.dirname(OUT), name + ".woff")
+    font = subset.load_font(os.path.join(sys.argv[1], file), opts)
+    sub = subset.Subsetter(opts)
+    sub.populate(text=mq)
+    sub.subset(font)
+    subset.save_font(font, out, opts)
+    print("ok", name, len(mq), "символів,", os.path.getsize(out), "байт")
