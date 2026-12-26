@@ -111,7 +111,7 @@ function fmtUAH(n: number) {
                     </span>
                     <span class="order-item-right">
                       {i.confirmed && i.downloadFile && (
-                        <button type="button" class="btn-download-font" data-order-id={o.id} data-item-index={idx}>Завантажити →</button>
+                        <button type="button" class="btn-download-font" data-order-id={o.id} data-item-index={i.index ?? idx}>Завантажити →</button>
                       )}
                       {fmtUAH(i.price * (i.qty || 1))}
                     </span>

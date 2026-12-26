@@ -80,7 +80,8 @@ export function purchasedFonts(orders: any[]): PurchasedFont[] {
       const font: PurchasedFont = {
         name: String(item.name || '').replace(/^шрифт\s+/i, '').trim(),
         orderId: order.id,
-        itemIndex,
+        // Справжня позиція в замовленні: закриті адміном шрифти сервер не віддає.
+        itemIndex: Number.isInteger(item.index) ? item.index : itemIndex,
         boughtAt: order.createdAt,
         state,
       };

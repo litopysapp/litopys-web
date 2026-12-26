@@ -25,6 +25,11 @@ test('grace', () => {
   assert.equal(litographBuildBlock({ access: { phase: 'grace', canBuild: false, closesAt: '2026-12-29T10:00:00Z' } }), 'Скінчилась, лише перегляд до 29.12.2026');
 });
 
+test('server index', () => {
+  const orders = [{ id: 5, status: 'Виконано', createdAt: '2026-12-20T10:00:00Z', items: [{ id: 'font-litopys-1', name: 'Шрифт Litopys-1', confirmed: true, downloadFile: 'Litopys-1.zip', index: 2 }] }];
+  assert.equal(purchasedFonts(orders)[0].itemIndex, 2);
+});
+
 test('dedupes', () => {
   const orders = [
     { id: 9, status: 'Виконано', createdAt: '2026-12-20T10:00:00Z', items: [{ id: 'font-litopys-3', name: 'Шрифт Litopys-3', confirmed: true, downloadFile: 'Litopys-3.zip' }, { id: 'litopys-full', name: 'Літопис' }] },
