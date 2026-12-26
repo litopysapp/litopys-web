@@ -1,0 +1,40 @@
+---
+import MyProductsView from '../../components/MyProductsView.astro';
+import { litopysLicenseLine, litographLicenseLine, litographBuildBlock, purchasedFonts } from '../../lib/my-products';
+
+const { user } = Astro.locals;
+const token = Astro.cookies.get('litopys_token')?.value ?? '';
+const auth = { Authorization: `Bearer ${token}` };
+const API = 'https://api.litopys.win';
+const LG = 'https://litograph.pro/app/api';
+
+const getJson = (url: string, init?: RequestInit) => fetch(url, init).then((r) => {
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+});
+const post = { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: '{}' };
+
+const [me, seats, orders, session, list] = await Promise.allSettled([
+  getJson(`${API}/me`, { headers: auth }),
+  getJson(`${API}/licenses/seats`, { headers: auth }),
+  getJson(`${API}/orders`, { headers: auth }),
+  getJson(`${LG}/session`, post),
+  getJson(`${LG}/cmd/project:list`, post),
+]);
+const ok = (r: PromiseSettledResult<any>) => (r.status === 'fulfilled' && r.value?.ok ? r.value : null);
+
+const meData = ok(me);
+const lgSession = ok(session);
+const lgList = ok(list);
+const litographError = !lgSession || !lgList;
+---
+
+<MyProductsView
+  user={user}
+  litopys={litopysLicenseLine(meData?.license ?? null, ok(seats)?.seats?.length ?? 0)}
+  litograph={litographError ? null : litographLicenseLine(lgSession)}
+  litographError={litographError}
+  buildBlock={litographError ? null : litographBuildBlock(lgSession)}
+  fonts={purchasedFonts(ok(orders)?.orders ?? [])}
+  projects={litographError ? [] : (lgList.data ?? [])}
+/>
